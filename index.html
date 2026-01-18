@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Cutiepie!</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Scene 1: Panda Intro Scene -->
+    <div class="scene active" id="scene1">
+        <div class="scene-content">
+            <div class="bunting"></div>
+            <div class="panda-character">
+                <div class="panda-body"></div>
+                <div class="panda-face">
+                    <div class="panda-eye left"></div>
+                    <div class="panda-eye right"></div>
+                    <div class="panda-nose"></div>
+                    <div class="panda-mouth"></div>
+                </div>
+                <div class="heart"></div>
+            </div>
+            <div class="intro-text">
+                <p>A Cutiepie OBU was born today, 21/01/2008.</p>
+                <p>18 years ago! Yes, it's YOU!</p>
+                <p>A little surprise awaits...</p>
+            </div>
+            <button class="pink-button" onclick="nextScene()">Start the surprise</button>
+        </div>
+    </div>
+
+    <!-- Scene 2: Cake Greeting Scene -->
+    <div class="scene" id="scene2">
+        <div class="scene-content">
+            <div class="cake-container">
+                <div class="cake">
+                    <div class="cake-layer bottom"></div>
+                    <div class="cake-layer middle"></div>
+                    <div class="cake-layer top"></div>
+                    <div class="candle">
+                        <div class="flame"></div>
+                    </div>
+                    <div class="frosting-drip"></div>
+                </div>
+            </div>
+            <h1 class="birthday-title">Happy Birthday, Cutiepieee!</h1>
+            <button class="pink-button" onclick="nextScene()">Pop the Balloons →</button>
+        </div>
+    </div>
+
+    <!-- Scene 3: Balloon Popping Scene -->
+    <div class="scene" id="scene3">
+        <div class="scene-content">
+            <div class="balloon-instruction">Pop all 4 balloons</div>
+            <div class="balloons-container">
+                <div class="balloon pink-balloon" onclick="popBalloon(this, 'You are amazing', '#ff1493')">
+                    <div class="balloon-string"></div>
+                </div>
+                <div class="balloon yellow-balloon" onclick="popBalloon(this, 'Wishing you joy', '#ffd700')">
+                    <div class="balloon-string"></div>
+                </div>
+                <div class="balloon green-balloon" onclick="popBalloon(this, 'Have a wonderful day', '#32cd32')">
+                    <div class="balloon-string"></div>
+                </div>
+                <div class="balloon blue-balloon" onclick="popBalloon(this, 'You deserve happiness', '#4169e1')">
+                    <div class="balloon-string"></div>
+                </div>
+            </div>
+            <div id="balloon-message" class="balloon-message"></div>
+        </div>
+    </div>
+    
+    <!-- Confetti Container (shared across scenes) -->
+    <div id="confetti-container"></div>
+
+    <!-- Scene 4: Gift Surprise Reveal -->
+    <div class="scene" id="scene4">
+        <div class="scene-content">
+            <div class="gift-box">
+                <div class="gift-lid"></div>
+                <div class="gift-body">
+                    <div class="gift-bow"></div>
+                </div>
+                <div class="character-pop"></div>
+            </div>
+            <div class="gift-text">
+                <p>Lots of love for you ♥</p>
+                <p>Once Again, Happy Birthday!</p>
+                <p>Hope you loved your surprise.</p>
+            </div>
+            <button class="pink-button" onclick="nextScene()">Replay</button>
+        </div>
+    </div>
+
+    <!-- Scene 5: Sweet Moments Photo Swipe -->
+    <div class="scene" id="scene5">
+        <div class="scene-content">
+            <div class="swipe-title">Some Sweet Moments (Swipe the cards)</div>
+            <div class="photo-stack" id="photo-stack">
+                <div class="photo-card">
+                    <div class="photo-frame">
+                        <div class="photo-content photo1"></div>
+                    </div>
+                </div>
+                <div class="photo-card">
+                    <div class="photo-frame">
+                        <div class="photo-content photo2"></div>
+                    </div>
+                </div>
+                <div class="photo-card">
+                    <div class="photo-frame">
+                        <div class="photo-content photo3"></div>
+                    </div>
+                </div>
+                <div class="photo-card">
+                    <div class="photo-frame">
+                        <div class="photo-content photo4"></div>
+                    </div>
+                </div>
+            </div>
+            <button class="pink-button" onclick="nextScene()">Open My Message</button>
+        </div>
+    </div>
+
+    <!-- Scene 6: Special Message Card -->
+    <div class="scene" id="scene6">
+        <div class="scene-content">
+            <div class="greeting-card">
+                <div class="card-cover">
+                    <div class="card-title">A Special Message</div>
+                </div>
+                <div class="card-inside">
+                    <div class="message-content">
+                        <p>Happy Birthday, Cutiepie!</p>
+                        <p>On this special day, I want you to know how much joy and happiness you bring into the world. Your smile lights up every room you enter, and your kindness touches the hearts of everyone around you. You have this incredible ability to make others feel loved and cared for, and that's something truly special.</p>
+                        <p>You're truly one of a kind, and I just want you to know how special you are. Keep being the amazing person you are. Your presence makes everything better, and I'm so grateful to have you in my life.</p>
+                        <p>May this year bring you endless smiles, abundant love, and all the happiness your beautiful heart deserves. Never forget how cherished and loved you are.</p>
+                        <p>With all my love ♥</p>
+                    </div>
+                </div>
+            </div>
+            <button class="pink-button" onclick="nextScene()">Next →</button>
+        </div>
+    </div>
+
+    <!-- Scene 7: Balloon Strings Message -->
+    <div class="scene" id="scene7">
+        <div class="scene-content">
+            <div class="balloon-strings-text">
+                <div class="string-letter">Y</div>
+                <div class="string-letter">o</div>
+                <div class="string-letter">u</div>
+                <div class="string-letter space"></div>
+                <div class="string-letter">a</div>
+                <div class="string-letter">r</div>
+                <div class="string-letter">e</div>
+                <div class="string-letter space"></div>
+                <div class="string-letter">a</div>
+                <div class="string-letter space"></div>
+                <div class="string-letter">C</div>
+                <div class="string-letter">u</div>
+                <div class="string-letter">t</div>
+                <div class="string-letter">i</div>
+                <div class="string-letter">e</div>
+            </div>
+            <div id="confetti-strings"></div>
+            <button class="pink-button" onclick="nextScene()">Next</button>
+        </div>
+    </div>
+
+    <!-- Scene 8: Final Gift Card -->
+    <div class="scene" id="scene8">
+        <div class="scene-content">
+            <div class="final-gift-card">
+                <div class="final-ribbon"></div>
+                <div class="final-balloons">
+                    <div class="final-balloon b1"></div>
+                    <div class="final-balloon b2"></div>
+                    <div class="final-balloon b3"></div>
+                </div>
+                <h2 class="final-message">Happy BIRTHDAY To you</h2>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
